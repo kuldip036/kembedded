@@ -1,923 +1,489 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kembedded Systems — Concept. Connect. Create.</title>
-<meta name="description" content="Kembedded Systems — End-to-end embedded product solutions. Linux, Firmware, Hardware, IoT, Cloud connectivity.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kembedded Systems | Concept. Connect. Create.</title>
+<meta name="description" content="Kembedded Systems builds end-to-end embedded products: board design, firmware, Linux, IoT connectivity and cloud integration, plus OpenWRT 4G LTE industrial gateways. Based in Ahmedabad, India.">
+<meta name="theme-color" content="#072A44">
+<meta property="og:type" content="website"><meta property="og:title" content="Kembedded Systems: Concept. Connect. Create."><meta property="og:description" content="Kembedded Systems builds end-to-end embedded products: board design, firmware, Linux, IoT connectivity and cloud integration, plus OpenWRT 4G LTE industrial gateways. Based in Ahmedabad, India."><meta property="og:url" content="https://kuldip036.github.io/kembedded/"><meta property="og:image" content="https://kuldip036.github.io/kembedded/assets/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Cpath%20fill%3D%22%230A3D62%22%20fill-rule%3D%22evenodd%22%20d%3D%22M34%2084h96a10%2010%200%200%201%2010%2010v96a10%2010%200%200%201-10%2010H34a10%2010%200%200%201-10-10V94a10%2010%200%200%201%2010-10ZM48%20102V182H67V155L77%20145L97%20182H120L90%20131L115%20102H92L67%20131V102Z%22/%3E%3Cg%20fill%3D%22%230A3D62%22%3E%3Crect%20x%3D%228%22%20y%3D%2289.5%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%222%22/%3E%3Crect%20x%3D%228%22%20y%3D%22111.5%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%222%22/%3E%3Crect%20x%3D%228%22%20y%3D%22133.5%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2229.5%22%20y%3D%22198%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2251.5%22%20y%3D%22198%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2273.5%22%20y%3D%22198%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%222%22/%3E%3C/g%3E%3Cpath%20d%3D%22M124%20100L190%2034%22%20stroke%3D%22%230E9AA7%22%20stroke-width%3D%2211%22/%3E%3Cg%20transform%3D%22translate%28190%2040%29%20rotate%28-45%29%20scale%281.05%29%22%3E%3Cpath%20d%3D%22M-46%200C-26%20-5%20-20%20-31%203%20-31C21%20-31%2034%20-17%2034%200C34%2017%2021%2031%203%2031C-20%2031%20-26%205%20-46%200Z%22%20fill%3D%22%230E9AA7%22/%3E%3Ccircle%20cx%3D%223%22%20r%3D%2221%22%20fill%3D%22%23F2B134%22/%3E%3Ccircle%20cx%3D%223%22%20r%3D%2212%22%20fill%3D%22%230A3D62%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Hanken+Grotesk:wght@400..700&family=Hind+Vadodara:wght@600&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Kembedded Systems", "slogan": "Concept. Connect. Create.", "url": "https://kuldip036.github.io/kembedded/", "logo": "https://kuldip036.github.io/kembedded/assets/kembedded-logo.svg", "email": "kembedded.business@gmail.com", "telephone": "+91 89800 09084", "address": {"@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "addressCountry": "IN"}}</script>
 <style>
-/* ─── Reset & Variables ─────────────────────────────────────────── */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+/* Layout concept: a lit-up circuit board opens the page; everything after it is calm, plain and easy to scan, with two deep peacock bands for rhythm. */
 :root{
---bg:#04080f;
---bg2:#080e1a;
---bg3:#0d1525;
---surface:#111928;
---surface2:#1a2438;
---border:rgba(255,255,255,.07);
---border2:rgba(255,255,255,.14);
---blue:#1565e8;
---green:#22c55e;
---accent:#1e7aff;
---accent2:#22c55e;
---text:#f0f4ff;
---muted:#8090b0;
---dim:#4a5a78;
---syne:'Syne',sans-serif;
---mono:'JetBrains Mono',monospace;
+  --paper:#F3F7F6; --surface:#FFFFFF; --mist:#DFECEA; --line:#C9DAD8;
+  --ink:#0B2E42; --soft:#3F5A68; --peacock:#0B7581; --gold:#F2B134; --eye:#0A3D62;
+  --deep:#072A44; --deep-2:#0C3A57; --on-deep:#F1F7F7; --on-deep-soft:#B4CBD3; --aqua:#46CBD6;
+  --case:#123B55; --btn:#0A3D62; --btn-ink:#FFFFFF;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;
+  --guj:"Hind Vadodara","Noto Sans Gujarati",sans-serif;
+  --gutter:clamp(16px,4vw,56px);
 }
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--syne);overflow-x:hidden;cursor:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#071D2E; --surface:#0C2A40; --mist:#0E3047; --line:#1F4560;
+  --ink:#EDF5F5; --soft:#A9C2CB; --peacock:#46CBD6; --deep:#0B2F48; --deep-2:#124060; --case:#2F6A8A; --btn:#46CBD6; --btn-ink:#062033; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#071D2E; --surface:#0C2A40; --mist:#0E3047; --line:#1F4560;
+  --ink:#EDF5F5; --soft:#A9C2CB; --peacock:#46CBD6; --deep:#0B2F48; --deep-2:#124060; --case:#2F6A8A; --btn:#46CBD6; --btn-ink:#062033; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.022em;line-height:1.04}
+h2{font-size:clamp(2.1rem,4.6vw,3.6rem)}
+p{margin:0}
+a{color:inherit}
+ul{list-style:none;margin:0;padding:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+section[id]{scroll-margin-top:84px}
+.wrap{max-width:1240px;margin-inline:auto;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 14px;z-index:30}
+.skip:focus{left:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font:600 1rem var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.btn-main{background:var(--btn);color:var(--btn-ink)}
+.btn-main:hover{background:var(--peacock);color:var(--btn-ink)}
+.btn-line{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-line:hover{border-color:var(--ink)}
+.link{color:var(--peacock);font-weight:600;text-underline-offset:3px}
+.link:hover{color:var(--ink)}
 
-/* ─── Custom Cursor ─────────────────────────────────────────────── */
-.cursor{position:fixed;width:10px;height:10px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s,background .2s;mix-blend-mode:difference}
-.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(30,122,255,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .18s ease,width .2s,height .2s,opacity .2s}
-body:hover .cursor{opacity:1}
-
-/* ─── PCB Grid Background ───────────────────────────────────────── */
-.pcb-bg{position:fixed;inset:0;z-index:0;opacity:.35;pointer-events:none;
-background-image:
-  linear-gradient(rgba(30,122,255,.08) 1px,transparent 1px),
-  linear-gradient(90deg,rgba(30,122,255,.08) 1px,transparent 1px);
-background-size:48px 48px}
-.pcb-bg::after{content:'';position:absolute;inset:0;
-background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(21,101,232,.12) 0%,transparent 70%)}
-
-/* ─── Nav ───────────────────────────────────────────────────────── */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;
-padding:18px 48px;display:flex;align-items:center;justify-content:space-between;
-background:rgba(4,8,15,.85);backdrop-filter:blur(20px);
-border-bottom:1px solid var(--border);transition:padding .3s}
-nav.scrolled{padding:12px 48px}
-.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-.nav-logo-icon{width:38px;height:38px;position:relative}
-.nav-logo-icon svg{width:100%;height:100%}
-.nav-logo-text{font-family:var(--syne);font-weight:800;font-size:22px;color:var(--text);letter-spacing:-.02em}
-.nav-logo-text span{color:var(--accent)}
-.nav-links{display:flex;align-items:center;gap:36px;list-style:none}
-.nav-links a{font-family:var(--mono);font-size:14px;color:var(--muted);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;transition:color .2s;position:relative}
-.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .2s}
-.nav-links a:hover{color:var(--text)}
-.nav-links a:hover::after{transform:scaleX(1)}
-.nav-cta{font-family:var(--mono);font-size:14px;padding:10px 22px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;transition:all .2s;border-radius:3px}
-.nav-cta:hover{background:var(--accent);color:var(--bg)}
-.nav-mobile-btn{display:none;background:none;border:none;cursor:none;color:var(--text);font-size:22px}
-
-/* ─── Hero ──────────────────────────────────────────────────────── */
-#hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 48px 80px;overflow:hidden}
-.hero-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;width:100%}
-.hero-tag{font-family:var(--mono);font-size:14px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:28px;display:flex;align-items:center;gap:10px;opacity:0;animation:fadeUp .6s .2s forwards}
-.hero-tag::before{content:'';width:28px;height:1px;background:var(--accent)}
-.hero-h1{font-size:clamp(62px,9vw,120px);font-weight:800;line-height:.92;letter-spacing:-.04em;margin-bottom:36px}
-.hero-h1 .line{overflow:hidden;display:block}
-.hero-h1 .line span{display:block;opacity:0;transform:translateY(100%);animation:lineUp .7s cubic-bezier(.16,1,.3,1) forwards}
-.hero-h1 .line:nth-child(1) span{animation-delay:.3s}
-.hero-h1 .line:nth-child(2) span{animation-delay:.45s}
-.hero-h1 .line:nth-child(3) span{animation-delay:.6s}
-.hero-h1 .accent-word{color:var(--accent)}
-.hero-h1 .green-word{color:var(--green)}
-.hero-desc{font-family:var(--mono);font-size:16px;color:var(--muted);line-height:1.8;max-width:520px;margin-bottom:48px;opacity:0;animation:fadeUp .6s .85s forwards}
-.hero-actions{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fadeUp .6s 1s forwards}
-.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:16px 32px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:all .2s;font-weight:500}
-.btn-primary:hover{background:#2d8aff;transform:translateY(-2px)}
-.btn-outline{display:inline-flex;align-items:center;gap:8px;padding:16px 32px;border:1px solid var(--border2);color:var(--text);font-family:var(--mono);font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:all .2s}
-.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
-.hero-chips{position:absolute;right:48px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;opacity:0;animation:fadeLeft .6s 1.2s forwards}
-.hero-chip{background:var(--surface);border:1px solid var(--border);padding:14px 20px;border-radius:6px;font-family:var(--mono);font-size:14px;color:var(--muted);white-space:nowrap;transition:all .2s}
-.hero-chip:hover{border-color:var(--accent);color:var(--accent);transform:translateX(-4px)}
-.hero-chip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:8px;animation:pulse 2s infinite}
-.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fadeUp .6s 1.4s forwards}
-.hero-scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--dim),transparent);animation:scrollLine 2s 1.6s infinite}
-
-/* ─── Section base ──────────────────────────────────────────────── */
-section{position:relative;z-index:2}
-.section-wrap{max-width:1100px;margin:0 auto;padding:0 48px}
-.section-tag{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:20px}
-.section-tag::before{content:'';width:28px;height:1px;background:var(--accent)}
-.section-h2{font-size:clamp(38px,5.5vw,64px);font-weight:800;line-height:1;letter-spacing:-.03em;margin-bottom:16px}
-.section-sub{font-family:var(--mono);font-size:16px;color:var(--muted);line-height:1.8;max-width:560px}
-
-/* ─── About / Stats ─────────────────────────────────────────────── */
-#about{padding:120px 0}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:64px}
-.about-text p{font-family:var(--mono);font-size:15px;color:var(--muted);line-height:1.9;margin-bottom:20px}
-.about-text p strong{color:var(--text);font-weight:500}
-.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border)}
-.stat-box{background:var(--surface);padding:36px 28px;position:relative;overflow:hidden;transition:background .2s}
-.stat-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
-.stat-box:hover{background:var(--surface2)}
-.stat-box:hover::before{transform:scaleX(1)}
-.stat-num{font-size:56px;font-weight:800;color:var(--accent);line-height:1;letter-spacing:-.04em}
-.stat-num.green{color:var(--green)}
-.stat-label{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:8px;letter-spacing:.04em;text-transform:uppercase}
-
-/* ─── Services ──────────────────────────────────────────────────── */
-#services{padding:120px 0;background:linear-gradient(to bottom,transparent,var(--bg2),transparent)}
-.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);margin-top:64px}
-.service-card{background:var(--bg);padding:40px 32px;position:relative;overflow:hidden;transition:background .25s;group:true}
-.service-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(30,122,255,.06),transparent);opacity:0;transition:opacity .3s}
-.service-card:hover{background:var(--surface)}
-.service-card:hover::after{opacity:1}
-.service-icon{width:48px;height:48px;margin-bottom:24px;position:relative;z-index:1}
-.service-icon svg{width:100%;height:100%}
-.service-num{position:absolute;top:28px;right:28px;font-family:var(--mono);font-size:13px;color:var(--border2);font-weight:500;z-index:1}
-.service-title{font-size:22px;font-weight:700;margin-bottom:14px;letter-spacing:-.02em;position:relative;z-index:1}
-.service-desc{font-family:var(--mono);font-size:14px;color:var(--muted);line-height:1.8;position:relative;z-index:1}
-.service-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;position:relative;z-index:1}
-.stag{font-family:var(--mono);font-size:12px;padding:5px 11px;background:var(--surface2);border:1px solid var(--border);color:var(--dim);border-radius:2px;letter-spacing:.03em}
-
-/* ─── Products ──────────────────────────────────────────────────── */
-#products{padding:120px 0}
-.products-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:64px}
-.products-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.product-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:transform .25s,border-color .25s;position:relative}
-.product-card:hover{transform:translateY(-6px);border-color:var(--accent)}
-.product-visual{height:220px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--bg3)}
-.product-visual svg{width:180px;height:180px}
-.product-badge{position:absolute;top:16px;left:16px;font-family:var(--mono);font-size:12px;padding:6px 14px;border-radius:2px;letter-spacing:.06em;text-transform:uppercase}
-.badge-new{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);color:var(--green)}
-.badge-global{background:rgba(30,122,255,.15);border:1px solid rgba(30,122,255,.3);color:var(--accent)}
-.product-body{padding:28px}
-.product-model{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
-.product-name{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-bottom:12px}
-.product-desc{font-family:var(--mono);font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:24px}
-.product-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
-.spec{display:flex;flex-direction:column;gap:3px}
-.spec-label{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.05em;text-transform:uppercase}
-.spec-val{font-family:var(--mono);font-size:14px;color:var(--text);font-weight:500}
-.product-features{display:flex;flex-wrap:wrap;gap:6px}
-.feat{font-family:var(--mono);font-size:12px;padding:5px 11px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);border-radius:2px}
-
-/* ─── Team ──────────────────────────────────────────────────────── */
-#team{padding:120px 0;background:linear-gradient(to bottom,transparent,var(--bg2),transparent)}
-.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border);margin-top:64px}
-.team-card{background:var(--bg);padding:32px 24px;transition:background .2s;position:relative;overflow:hidden}
-.team-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--accent),var(--green));transform:scaleX(0);transform-origin:left;transition:transform .3s}
-.team-card:hover{background:var(--surface)}
-.team-card:hover::before{transform:scaleX(1)}
-.team-avatar{width:56px;height:56px;border-radius:6px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--accent);margin-bottom:18px;letter-spacing:-.02em}
-.team-name{font-size:20px;font-weight:700;margin-bottom:4px;letter-spacing:-.01em}
-.team-role{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
-.team-skills{display:flex;flex-wrap:wrap;gap:5px}
-.tskill{font-family:var(--mono);font-size:11px;padding:4px 9px;background:var(--surface2);border:1px solid var(--border);color:var(--dim);border-radius:2px}
-
-/* ─── Contact ───────────────────────────────────────────────────── */
-#contact{padding:120px 0}
-.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-top:64px}
-.contact-info{display:flex;flex-direction:column;gap:24px}
-.contact-item{display:flex;align-items:flex-start;gap:16px;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:6px;transition:border-color .2s}
-.contact-item:hover{border-color:var(--accent)}
-.contact-item-icon{width:36px;height:36px;background:rgba(30,122,255,.1);border:1px solid rgba(30,122,255,.2);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.contact-item-icon svg{width:16px;height:16px;stroke:var(--accent)}
-.contact-item-label{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
-.contact-item-val{font-family:var(--mono);font-size:15px;color:var(--text)}
-.contact-item-val a{color:var(--text);text-decoration:none;transition:color .2s}
-.contact-item-val a:hover{color:var(--accent)}
-.contact-form{display:flex;flex-direction:column;gap:16px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.form-field{display:flex;flex-direction:column;gap:6px}
-.form-field label{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-.form-field input,.form-field textarea,.form-field select{background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:15px;padding:13px 16px;border-radius:4px;outline:none;transition:border-color .2s;width:100%}
-.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--accent)}
-.form-field textarea{resize:vertical;min-height:120px}
-.form-field select option{background:var(--surface)}
-.form-submit{padding:16px 28px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:15px;letter-spacing:.06em;text-transform:uppercase;border:none;border-radius:3px;cursor:none;transition:all .2s;font-weight:500;width:100%}
-.form-submit:hover{background:#2d8aff;transform:translateY(-2px)}
-
-/* ─── Footer ────────────────────────────────────────────────────── */
-footer{border-top:1px solid var(--border);padding:40px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;position:relative;z-index:2}
-.footer-left{display:flex;align-items:center;gap:14px}
-.footer-logo-text{font-weight:800;font-size:20px;letter-spacing:-.02em}
-.footer-logo-text span{color:var(--accent)}
-.footer-tagline{font-family:var(--mono);font-size:13px;color:var(--dim);margin-top:2px}
-.footer-right{font-family:var(--mono);font-size:13px;color:var(--dim);text-align:right}
-
-/* ─── Scroll animations ─────────────────────────────────────────── */
-.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .7s}
-.reveal.visible{opacity:1;transform:none}
-
-/* ─── Keyframes ─────────────────────────────────────────────────── */
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-@keyframes fadeLeft{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
-@keyframes lineUp{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@keyframes trace{to{stroke-dashoffset:0}}
-
-/* ─── Responsive ────────────────────────────────────────────────── */
-@media(max-width:900px){
-  nav{padding:16px 24px}
-  .nav-links,.nav-cta{display:none}
-  .nav-mobile-btn{display:block}
-  #hero{padding:100px 24px 60px}
-  .hero-chips{display:none}
-  .section-wrap{padding:0 24px}
-  .about-grid,.contact-inner{grid-template-columns:1fr;gap:40px}
-  .services-grid{grid-template-columns:1fr 1fr}
-  .products-grid{grid-template-columns:1fr}
-  .team-grid{grid-template-columns:1fr 1fr}
-  footer{padding:32px 24px;flex-direction:column;align-items:flex-start}
-  .form-row{grid-template-columns:1fr}
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent}
+.top.stuck{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+.brand{display:flex;align-items:center;gap:2px;text-decoration:none;font:700 1.4rem var(--display);letter-spacing:-.02em;color:var(--ink);margin-right:auto}
+.brand svg{width:60px;height:60px;margin-block:-8px;margin-left:-4px;color:var(--ink)}
+.menu{display:flex;gap:26px}
+.menu a{text-decoration:none;font-weight:500;color:var(--soft);padding:6px 0}
+.menu a:hover{color:var(--ink)}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.icon-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top .btn{min-height:44px;padding:0 20px}
+.burger{display:none}
+@media (max-width:900px){
+  .burger{display:grid}
+  .top .btn{display:none}
+  .menu{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;gap:0;background:var(--surface);border-block:1px solid var(--line);padding:8px max(var(--gutter),env(safe-area-inset-left,0px))}
+  .menu.open{display:flex}
+  .menu a{padding:13px 0;font-size:1.1rem;color:var(--ink)}
 }
-@media(max-width:600px){
-  .services-grid{grid-template-columns:1fr}
-  .team-grid{grid-template-columns:1fr}
-  .stats-grid{grid-template-columns:1fr}
-  .hero-actions{flex-direction:column}
+
+/* hero */
+.hero{padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(3.4rem,8.4vw,7.2rem);line-height:.96;letter-spacing:-.03em;font-weight:800}
+.hero h1 span{display:block}
+.lede{font-size:clamp(1.12rem,1.7vw,1.32rem);line-height:1.5;color:var(--soft);max-width:33em;margin-top:26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.board{background:var(--deep);border-radius:28px;color:var(--on-deep);overflow:hidden;min-width:0}
+.board-map{position:relative;aspect-ratio:640/560}
+.board-map svg{position:absolute;inset:0;width:100%;height:100%;color:var(--on-deep);--eye:#0A3D62}
+.route{fill:none;stroke:#2B6580;stroke-width:4;stroke-linejoin:round;transition:stroke .2s}
+.route.on{stroke:var(--gold)}
+.pulse{fill:none;stroke:var(--aqua);stroke-width:4;stroke-linecap:round;stroke-dasharray:16 900;animation:run 4.6s linear infinite}
+.pulse.d2{animation-delay:-.9s}.pulse.d3{animation-delay:-1.8s}.pulse.d4{animation-delay:-2.7s}.pulse.d5{animation-delay:-3.6s}
+@keyframes run{from{stroke-dashoffset:300}to{stroke-dashoffset:-300}}
+.node{position:absolute;transform:translate(-50%,-50%);background:var(--deep-2);color:var(--on-deep);border:1.5px solid #2B6580;border-radius:999px;padding:7px 13px;font:600 .9rem/1.2 var(--body);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.node:hover{border-color:var(--gold)}
+.node[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#062033}
+.readout{padding:18px 26px 24px;border-top:1px solid #1D4E6B;min-height:104px}
+.readout b{display:block;font:700 1.08rem var(--display)}
+.readout span{color:var(--on-deep-soft);font-size:.98rem;line-height:1.45;display:block;margin-top:2px}
+@media (max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.node{font-size:.74rem;padding:5px 9px}.readout{padding:14px 18px 18px}}
+.domains{border-block:1px solid var(--line)}
+.domains .wrap{display:flex;flex-wrap:wrap;gap:8px 34px;padding-block:20px;align-items:baseline}
+.domains b{font-weight:600;color:var(--soft)}
+.domains li{font:600 1.08rem var(--display)}
+.domains ul{display:flex;flex-wrap:wrap;gap:6px 30px}
+
+/* about */
+.block{padding-block:clamp(64px,9vw,120px)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px)}
+.about .copy{display:grid;gap:18px;color:var(--soft);font-size:1.1rem;max-width:36em}
+.about strong{color:var(--ink);font-weight:600}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;border-top:1px solid var(--line);padding-top:30px;margin-top:10px}
+.facts dt{font:800 clamp(2.6rem,5.4vw,4.4rem)/1 var(--display);letter-spacing:-.03em;color:var(--peacock)}
+.facts dd{margin:8px 0 0;color:var(--soft);font-weight:500}
+.facts div{min-width:0}
+@media (max-width:820px){.about .wrap{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* process */
+.process{background:var(--deep);color:var(--on-deep)}
+.process h2{max-width:14em}
+.process .intro{color:var(--on-deep-soft);font-size:1.14rem;max-width:36em;margin-top:18px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;top:21px;left:0;right:0;height:4px;background:#2B6580}
+.step{position:relative;padding-right:36px;counter-increment:s}
+.step i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--deep);border:4px solid var(--gold);color:var(--on-deep);font:700 1.05rem var(--display);font-style:normal;position:relative}
+.step i::before{content:counter(s)}
+.step h3{font-size:clamp(1.8rem,3vw,2.5rem);margin-top:22px}
+.step p{color:var(--on-deep-soft);margin-top:12px;max-width:27em}
+@media (max-width:820px){
+  .steps{grid-template-columns:minmax(0,1fr);gap:38px}
+  .steps::before{top:0;bottom:0;left:21px;right:auto;width:4px;height:auto}
+  .step{padding:0 0 0 68px}
+  .step i{position:absolute;left:0;top:0}
+  .step h3{margin-top:4px}
 }
+
+/* services */
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:44px}
+.head p{color:var(--soft);font-size:1.12rem;max-width:34em}
+.svc{border-top:1px solid var(--line)}
+.svc li{display:grid;grid-template-columns:46px minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:10px 26px;padding-block:30px;border-bottom:1px solid var(--line);align-items:start}
+.svc svg{width:38px;height:38px;fill:none;stroke:var(--peacock);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{font-size:1.55rem;line-height:1.12}
+.svc p{color:var(--soft)}
+.tools{font-size:.95rem;color:var(--soft)}
+.tools .link{display:inline-block;margin-top:8px;font-size:1rem}
+@media (max-width:960px){.svc li{grid-template-columns:46px minmax(0,1fr)}.svc p,.tools{grid-column:2}}
+@media (max-width:720px){.head{grid-template-columns:minmax(0,1fr)}}
+
+/* products */
+.products{background:var(--mist)}
+.gw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.gw article{background:var(--surface);border-radius:22px;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:14px;min-width:0}
+.gw figure{margin:0 0 6px;background:var(--mist);border-radius:14px;height:clamp(210px,24vw,290px);display:grid;place-items:center;padding:14px}
+.gw figure svg{height:100%;max-width:100%}
+.gw .model{color:var(--peacock);font-weight:600}
+.gw h3{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+.gw p{color:var(--soft)}
+.gw .btn{align-self:flex-start;margin-top:auto}
+.tbl{margin-top:22px;background:var(--surface);border-radius:22px;padding:clamp(10px,2vw,22px) clamp(14px,3vw,34px);overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:480px;font-variant-numeric:tabular-nums}
+caption{text-align:left;font:700 1.35rem var(--display);padding:12px 0 14px}
+th,td{text-align:left;padding:12px 16px 12px 0;border-top:1px solid var(--line);vertical-align:top}
+thead th,thead td{border-top:0}
+thead th{font:700 1.02rem var(--display)}
+tbody th{font-weight:500;color:var(--soft);width:22%}
+tr.diff td{font-weight:700}
+tr.diff th::after{content:" (differs)";font-weight:400;font-size:.86em}
+@media (max-width:760px){.gw{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){table{min-width:0;font-size:.86rem}th,td{padding:10px 8px 10px 0}tbody th{width:25%}tr.diff th::after{display:block;content:"(differs)"}}
+
+/* team */
+.pinout{display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);column-gap:54px;row-gap:14px}
+.who{position:relative;min-height:128px;display:flex;flex-direction:column;justify-content:center}
+.who h3{font-size:1.45rem}
+.who .role{font-weight:600;margin-top:3px;line-height:1.3}
+.who .skills{color:var(--soft);font-size:.94rem;margin-top:4px;line-height:1.4}
+.pin{position:absolute;top:50%;width:54px;height:4px;background:var(--peacock)}
+.pin b{position:absolute;left:0;bottom:6px;width:100%;text-align:center;font:600 .85rem var(--body);color:var(--soft)}
+.left{grid-column:1;text-align:right;padding-right:14px}.left .pin{right:-54px;width:68px}
+.right{grid-column:3;padding-left:14px}.right .pin{left:-54px;width:68px}
+.p1{grid-row:1}.p2{grid-row:2}.p3{grid-row:3}.p4{grid-row:4}
+.dip{grid-column:2;grid-row:1/5;background:var(--deep);border-radius:12px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--on-deep);padding:12px;text-align:center}
+.dip::before{content:"";position:absolute;top:-1px;left:50%;width:44px;height:22px;margin-left:-22px;background:var(--paper);border-radius:0 0 44px 44px}
+.dip::after{content:"";position:absolute;top:16px;left:16px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.dip svg{width:120px;height:120px;--eye:#0A3D62}
+.dip span{font:700 1.15rem/1.15 var(--display)}
+@media (max-width:900px){
+  .pinout{grid-template-columns:minmax(0,1fr);row-gap:22px}
+  .dip{display:none}
+  .who,.left,.right{grid-column:1;grid-row:auto;text-align:left;padding-left:48px;min-height:0;justify-content:flex-start}
+  .pin,.left .pin,.right .pin{left:0;right:auto;top:2px;width:34px;height:34px;border-radius:50%;background:var(--deep);display:grid;place-items:center}
+  .pin b{position:static;color:var(--on-deep);width:auto}
+  .right.p4{order:5}.right.p3{order:6}.right.p2{order:7}.right.p1{order:8}
+}
+
+/* contact */
+.contact{background:var(--deep);color:var(--on-deep)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,84px)}
+.kem{font:600 clamp(1.5rem,2.6vw,2rem) var(--guj);color:var(--gold);display:block;margin-bottom:12px}
+.contact .say{color:var(--on-deep-soft);font-size:1.14rem;margin-top:18px;max-width:30em}
+.reach{margin:34px 0 0;display:grid;gap:16px}
+.reach dt{color:var(--on-deep-soft);font-size:.95rem}
+.reach dd{margin:0;font:600 clamp(1.08rem,2vw,1.3rem)/1.3 var(--body);overflow-wrap:anywhere;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.reach a{text-decoration-color:var(--aqua);text-underline-offset:4px}
+.copy-btn{background:transparent;border:1px solid #3B7590;border-radius:999px;color:var(--on-deep);font:500 .86rem var(--body);min-height:34px;padding:0 13px;cursor:pointer}
+.copy-btn:hover{border-color:var(--gold)}
+form{background:var(--surface);color:var(--ink);border-radius:22px;padding:clamp(20px,3vw,36px);display:grid;gap:18px;min-width:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:block;font-weight:600;margin-bottom:6px}
+label small{font-weight:400;color:var(--soft);font-size:.9em}
+input,select,textarea{width:100%;font:400 1rem/1.4 var(--body);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--ink)}
+textarea{min-height:128px;resize:vertical}
+form .btn{width:100%}
+.note{color:var(--soft);font-size:.93rem;text-align:center}
+.status{background:var(--mist);border-radius:12px;padding:14px 16px;font-size:.96rem;line-height:1.45}
+.status button{background:none;border:0;padding:0;color:var(--peacock);font:600 .96rem var(--body);text-decoration:underline;cursor:pointer}
+@media (max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* footer */
+footer{padding-block:36px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between;color:var(--soft);font-size:.95rem}
+footer .brand{margin:0;font-size:1.2rem}
+footer .brand svg{width:52px;height:52px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none;display:none}.btn,.node,.route{transition:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#hero" aria-label="Kembedded home"><svg viewBox="0 0 240 240" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M34 84h96a10 10 0 0 1 10 10v96a10 10 0 0 1-10 10H34a10 10 0 0 1-10-10V94a10 10 0 0 1 10-10ZM48 102V182H67V155L77 145L97 182H120L90 131L115 102H92L67 131V102Z"/><g fill="currentColor"><rect x="9" y="92.0" width="17" height="9" rx="2"/><rect x="9" y="114.0" width="17" height="9" rx="2"/><rect x="9" y="136.0" width="17" height="9" rx="2"/><rect x="9" y="158.0" width="17" height="9" rx="2"/><rect x="9" y="180.0" width="17" height="9" rx="2"/><rect x="32.0" y="198" width="9" height="17" rx="2"/><rect x="54.0" y="198" width="9" height="17" rx="2"/><rect x="76.0" y="198" width="9" height="17" rx="2"/><rect x="98.0" y="198" width="9" height="17" rx="2"/><rect x="120.0" y="198" width="9" height="17" rx="2"/><rect x="32.0" y="69" width="9" height="17" rx="2"/><rect x="54.0" y="69" width="9" height="17" rx="2"/><rect x="76.0" y="69" width="9" height="17" rx="2"/><rect x="98.0" y="69" width="9" height="17" rx="2"/><rect x="138" y="114.0" width="17" height="9" rx="2"/><rect x="138" y="136.0" width="17" height="9" rx="2"/><rect x="138" y="158.0" width="17" height="9" rx="2"/><rect x="138" y="180.0" width="17" height="9" rx="2"/></g><path d="M134 90L190 34" stroke="#0E9AA7" stroke-width="7"/><circle cx="134" cy="90" r="9" fill="#0E9AA7"/><path d="M149 75V58M149 75H166" stroke="#0E9AA7" stroke-width="5.5" fill="none"/><circle cx="149" cy="58" r="5" fill="#0E9AA7"/><circle cx="166" cy="75" r="5" fill="#0E9AA7"/><g transform="translate(190 40) rotate(-45) scale(0.92)"><path d="M-46 0C-26 -5 -20 -31 3 -31C21 -31 34 -17 34 0C34 17 21 31 3 31C-20 31 -26 5 -46 0Z" fill="#0E9AA7"/><circle cx="3" r="21" fill="#F2B134"/><circle cx="3" r="12" fill="var(--eye)"/></g></svg><span>Kembedded</span></a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="#about">About</a><a href="#services">Services</a><a href="#products">Products</a><a href="#team">Team</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3,7 7M17 17l1.7 1.7M5.3 18.7,7 17M17 7l1.7-1.7"></path></svg></button>
+    <button class="icon-btn burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+    <a class="btn btn-main" href="#contact">Get in touch</a>
+  </div>
+</header>
 
-<!-- Cursor -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
-<!-- PCB grid background -->
-<div class="pcb-bg"></div>
-
-<!-- ─── Nav ──────────────────────────────────────────────────────── -->
-<nav id="nav">
-  <a href="#hero" class="nav-logo">
-    <div class="nav-logo-icon">
-      <svg viewBox="0 0 38 38" fill="none">
-        <rect x="1" y="1" width="36" height="36" rx="6" fill="rgba(30,122,255,.1)" stroke="rgba(30,122,255,.3)" stroke-width="1"/>
-        <!-- K shape -->
-        <rect x="9" y="8" width="5" height="22" rx="1.5" fill="#1e7aff"/>
-        <path d="M14 19 L14 10 L27 10 L27 15 L20 19 Z" fill="#1e7aff"/>
-        <path d="M14 19 L14 28 L27 28 L27 23 L20 19 Z" fill="#1e7aff"/>
-        <!-- circuit dots -->
-        <circle cx="27" cy="10" r="2" fill="#22c55e"/>
-        <circle cx="27" cy="28" r="2" fill="#22c55e"/>
-        <line x1="27" y1="10" x2="32" y2="10" stroke="#22c55e" stroke-width="1.2"/>
-        <line x1="27" y1="28" x2="32" y2="28" stroke="#22c55e" stroke-width="1.2"/>
-        <circle cx="32" cy="10" r="1.5" fill="#22c55e" opacity=".5"/>
-        <circle cx="32" cy="28" r="1.5" fill="#22c55e" opacity=".5"/>
-      </svg>
-    </div>
+<main id="main">
+<section class="hero" id="hero">
+  <div class="wrap">
     <div>
-      <div class="nav-logo-text"><span>K</span>embedded</div>
+      <h1><span>Concept.</span><span>Connect.</span><span>Create.</span></h1>
+      <p class="lede">We build the electronics and software inside connected products: board design, firmware, Linux, IoT connectivity and cloud integration, from first idea to finished product.</p>
+      <div class="cta"><a class="btn btn-main" href="#contact">Start a project</a><a class="btn btn-line" href="#products">See our gateways</a></div>
     </div>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#products">Products</a></li>
-    <li><a href="#team">Team</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <a href="#contact" class="nav-cta">Get in Touch</a>
-  <button class="nav-mobile-btn" onclick="toggleMenu()">☰</button>
-</nav>
-
-<!-- ─── Hero ──────────────────────────────────────────────────────── -->
-<section id="hero">
-  <div class="hero-inner">
-    <div class="hero-tag">Embedded Systems &amp; IoT</div>
-    <h1 class="hero-h1">
-      <span class="line"><span>Concept.</span></span>
-      <span class="line"><span class="accent-word">Connect.</span></span>
-      <span class="line"><span class="green-word">Create.</span></span>
-    </h1>
-    <p class="hero-desc">
-      End-to-end embedded product solutions — from board design and firmware to Linux systems,
-      IoT connectivity, and cloud integration. We build what others can't.
-    </p>
-    <div class="hero-actions">
-      <a href="#services" class="btn-primary">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        Explore Services
-      </a>
-      <a href="#products" class="btn-outline">View Products</a>
-    </div>
-  </div>
-
-  <!-- Floating chips -->
-  <div class="hero-chips">
-    <div class="hero-chip"><span class="dot"></span>Linux &amp; Yocto</div>
-    <div class="hero-chip"><span class="dot"></span>Modbus / MQTT</div>
-    <div class="hero-chip"><span class="dot"></span>4G LTE Gateway</div>
-    <div class="hero-chip"><span class="dot"></span>PCB &amp; Hardware</div>
-    <div class="hero-chip"><span class="dot"></span>Cloud &amp; OTA</div>
-  </div>
-
-  <div class="hero-scroll">
-    Scroll
-    <div class="hero-scroll-line"></div>
-  </div>
-</section>
-
-<!-- ─── About ─────────────────────────────────────────────────────── -->
-<section id="about">
-  <div class="section-wrap">
-    <div class="reveal">
-      <div class="section-tag">About Us</div>
-      <h2 class="section-h2">Built by engineers,<br>for engineers.</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-text reveal">
-        <p><strong>Kembedded Systems</strong> is a collaborative team of specialist embedded engineers delivering end-to-end product solutions. We cover the full stack — from schematic to silicon, kernel to cloud.</p>
-        <p>Our team brings deep expertise across <strong>Linux systems programming</strong>, firmware architecture, high-speed PCB design, IoT connectivity, and industrial automation. Whether you need a single component or a complete product, we deliver.</p>
-        <p>With hands-on experience in <strong>medical, HVAC, automotive, and industrial</strong> domains, we understand the reliability requirements of mission-critical embedded systems.</p>
+    <div class="board">
+      <div class="board-map">
+        <svg viewBox="0 0 640 560" role="img" aria-label="The Kembedded chip and peacock feather logo, with circuit traces leading to five areas of work">
+          <path class="route" id="r0" d="M249.4 167V120L199.4 70H128"></path>
+          <path class="route" id="r1" d="M206.8 311.7H190L150 351.7H122"></path>
+          <path class="route" id="r2" d="M351.7 393V430L403.7 482H486"></path>
+          <path class="route" id="r3" d="M283.5 393V430L231.5 482H141"></path>
+          <path class="route" id="r4" d="M433 311.7H455L495 351.7H531"></path>
+          <path class="pulse" d="M249.4 167V120L199.4 70H128"></path>
+          <path class="pulse d2" d="M206.8 311.7H190L150 351.7H122"></path>
+          <path class="pulse d3" d="M351.7 393V430L403.7 482H486"></path>
+          <path class="pulse d4" d="M283.5 393V430L231.5 482H141"></path>
+          <path class="pulse d5" d="M433 311.7H455L495 351.7H531"></path>
+          <g transform="translate(192.8 59.8) scale(1.55)"><path fill="currentColor" fill-rule="evenodd" d="M34 84h96a10 10 0 0 1 10 10v96a10 10 0 0 1-10 10H34a10 10 0 0 1-10-10V94a10 10 0 0 1 10-10ZM48 102V182H67V155L77 145L97 182H120L90 131L115 102H92L67 131V102Z"/><g fill="currentColor"><rect x="9" y="92.0" width="17" height="9" rx="2"/><rect x="9" y="114.0" width="17" height="9" rx="2"/><rect x="9" y="136.0" width="17" height="9" rx="2"/><rect x="9" y="158.0" width="17" height="9" rx="2"/><rect x="9" y="180.0" width="17" height="9" rx="2"/><rect x="32.0" y="198" width="9" height="17" rx="2"/><rect x="54.0" y="198" width="9" height="17" rx="2"/><rect x="76.0" y="198" width="9" height="17" rx="2"/><rect x="98.0" y="198" width="9" height="17" rx="2"/><rect x="120.0" y="198" width="9" height="17" rx="2"/><rect x="32.0" y="69" width="9" height="17" rx="2"/><rect x="54.0" y="69" width="9" height="17" rx="2"/><rect x="76.0" y="69" width="9" height="17" rx="2"/><rect x="98.0" y="69" width="9" height="17" rx="2"/><rect x="138" y="114.0" width="17" height="9" rx="2"/><rect x="138" y="136.0" width="17" height="9" rx="2"/><rect x="138" y="158.0" width="17" height="9" rx="2"/><rect x="138" y="180.0" width="17" height="9" rx="2"/></g><path d="M134 90L190 34" stroke="#0E9AA7" stroke-width="7"/><circle cx="134" cy="90" r="9" fill="#0E9AA7"/><path d="M149 75V58M149 75H166" stroke="#0E9AA7" stroke-width="5.5" fill="none"/><circle cx="149" cy="58" r="5" fill="#0E9AA7"/><circle cx="166" cy="75" r="5" fill="#0E9AA7"/><g transform="translate(190 40) rotate(-45) scale(0.92)"><path d="M-46 0C-26 -5 -20 -31 3 -31C21 -31 34 -17 34 0C34 17 21 31 3 31C-20 31 -26 5 -46 0Z" fill="#0E9AA7"/><circle cx="3" r="21" fill="#F2B134"/><circle cx="3" r="12" fill="var(--eye)"/></g></g>
+        </svg>
+        <button class="node" type="button" data-i="0" aria-pressed="true" style="left:20%;top:12.5%" data-t="Custom Linux images, kernel drivers and board support, built with Yocto or OpenWRT.">Linux &amp; Yocto</button>
+        <button class="node" type="button" data-i="1" aria-pressed="false" style="left:19%;top:62.8%" data-t="Industrial and IoT protocols that get your machines and sensors talking.">Modbus / MQTT</button>
+        <button class="node" type="button" data-i="2" aria-pressed="false" style="left:76%;top:86%" data-t="Our own OpenWRT gateways connect remote equipment over 4G LTE.">4G LTE Gateway</button>
+        <button class="node" type="button" data-i="3" aria-pressed="false" style="left:22%;top:86%" data-t="High-speed boards and power design, through to manufacturing-ready Gerbers.">PCB &amp; Hardware</button>
+        <button class="node" type="button" data-i="4" aria-pressed="false" style="left:83%;top:62.8%" data-t="AWS and Azure integration, plus over-the-air updates for devices in the field.">Cloud &amp; OTA</button>
       </div>
-      <div class="stats-grid reveal">
-        <div class="stat-box">
-          <div class="stat-num">8</div>
-          <div class="stat-label">Specialist Engineers</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num green">5+</div>
-          <div class="stat-label">Domains Served</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">4G</div>
-          <div class="stat-label">LTE IoT Products</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num green">E2E</div>
-          <div class="stat-label">Product Development</div>
-        </div>
-      </div>
+      <p class="readout" aria-live="polite"><b id="rt">Linux &amp; Yocto</b><span id="rd">Custom Linux images, kernel drivers and board support, built with Yocto or OpenWRT.</span></p>
     </div>
   </div>
 </section>
 
-<!-- ─── Services ──────────────────────────────────────────────────── -->
-<section id="services">
-  <div class="section-wrap">
-    <div class="reveal">
-      <div class="section-tag">What We Do</div>
-      <h2 class="section-h2">Full-stack embedded<br>expertise.</h2>
+<div class="domains"><div class="wrap"><b>Domains we serve</b>
+  <ul><li>Industrial Automation</li><li>Medical Devices</li><li>Automotive</li><li>HVAC</li><li>IoT / IIoT</li><li>Home Automation</li></ul>
+</div></div>
+
+<section class="block about" id="about">
+  <div class="wrap">
+    <h2>Built by engineers, for engineers.</h2>
+    <div class="copy">
+      <p><strong>Kembedded Systems</strong> is a collaborative team of specialist embedded engineers delivering end-to-end product solutions. We cover the full stack, from schematic to silicon and kernel to cloud.</p>
+      <p>Our team brings deep expertise across Linux systems programming, firmware architecture, high-speed PCB design, IoT connectivity and industrial automation. Whether you need a single component or a complete product, we deliver.</p>
+      <p>With hands-on experience in medical, HVAC, automotive and industrial domains, we understand the reliability that mission-critical embedded systems demand.</p>
     </div>
-    <div class="services-grid reveal">
+    <dl class="facts">
+      <div><dt>8</dt><dd>Specialist engineers</dd></div>
+      <div><dt>5+</dt><dd>Domains served</dd></div>
+      <div><dt>4G</dt><dd>LTE IoT products</dd></div>
+      <div><dt>E2E</dt><dd>End-to-end product development</dd></div>
+    </dl>
+  </div>
+</section>
 
-      <div class="service-card">
-        <span class="service-num">01</span>
-        <div class="service-icon">
-          <svg viewBox="0 0 48 48" fill="none">
-            <rect x="4" y="12" width="40" height="26" rx="3" stroke="#1e7aff" stroke-width="1.5"/>
-            <line x1="4" y1="20" x2="44" y2="20" stroke="#1e7aff" stroke-width="1"/>
-            <circle cx="10" cy="16" r="2" fill="#1e7aff"/>
-            <circle cx="16" cy="16" r="2" fill="#1e7aff" opacity=".5"/>
-            <rect x="10" y="26" width="10" height="6" rx="1" fill="rgba(30,122,255,.2)" stroke="#1e7aff" stroke-width="1"/>
-            <line x1="26" y1="26" x2="38" y2="26" stroke="#1e7aff" stroke-width="1" stroke-dasharray="2 2"/>
-            <line x1="26" y1="30" x2="34" y2="30" stroke="#1e7aff" stroke-width="1" stroke-dasharray="2 2"/>
-          </svg>
-        </div>
-        <h3 class="service-title">Embedded Linux &amp; Firmware</h3>
-        <p class="service-desc">Full Linux system programming, kernel drivers, BSP bring-up, device integration, and Yocto/OpenWRT builds. Bare metal to RTOS to full OS stacks.</p>
-        <div class="service-tags">
-          <span class="stag">Yocto</span><span class="stag">OpenWRT</span><span class="stag">Linux Kernel</span><span class="stag">RTOS</span><span class="stag">BSP</span><span class="stag">FreeRTOS</span><span class="stag">Zephyr</span>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <span class="service-num">02</span>
-        <div class="service-icon">
-          <svg viewBox="0 0 48 48" fill="none">
-            <rect x="14" y="14" width="20" height="20" rx="2" stroke="#1e7aff" stroke-width="1.5"/>
-            <line x1="4" y1="20" x2="14" y2="20" stroke="#22c55e" stroke-width="1.5"/>
-            <line x1="4" y1="28" x2="14" y2="28" stroke="#22c55e" stroke-width="1.5"/>
-            <line x1="34" y1="20" x2="44" y2="20" stroke="#22c55e" stroke-width="1.5"/>
-            <line x1="34" y1="28" x2="44" y2="28" stroke="#22c55e" stroke-width="1.5"/>
-            <line x1="20" y1="4" x2="20" y2="14" stroke="#22c55e" stroke-width="1.5"/>
-            <line x1="28" y1="4" x2="28" y2="14" stroke="#22c55e" stroke-width="1.5"/>
-            <line x1="20" y1="34" x2="20" y2="44" stroke="#22c55e" stroke-width="1.5"/>
-            <line x1="28" y1="34" x2="28" y2="44" stroke="#22c55e" stroke-width="1.5"/>
-            <circle cx="24" cy="24" r="4" fill="rgba(30,122,255,.3)" stroke="#1e7aff" stroke-width="1"/>
-          </svg>
-        </div>
-        <h3 class="service-title">Hardware &amp; PCB Design</h3>
-        <p class="service-desc">High-speed board design, power architecture, EMI/EMC compliance, SMARC, OSM modules. From concept schematic to manufacturing-ready Gerbers.</p>
-        <div class="service-tags">
-          <span class="stag">High-Speed PCB</span><span class="stag">EMI/EMC</span><span class="stag">PMIC</span><span class="stag">SMARC</span><span class="stag">AC-DC SMPS</span><span class="stag">DFM/DFA</span>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <span class="service-num">03</span>
-        <div class="service-icon">
-          <svg viewBox="0 0 48 48" fill="none">
-            <circle cx="24" cy="24" r="10" stroke="#1e7aff" stroke-width="1.5"/>
-            <circle cx="24" cy="24" r="18" stroke="#1e7aff" stroke-width="1" stroke-dasharray="3 3" opacity=".4"/>
-            <circle cx="24" cy="6" r="3" fill="#22c55e"/>
-            <circle cx="38" cy="34" r="3" fill="#22c55e"/>
-            <circle cx="10" cy="34" r="3" fill="#22c55e"/>
-            <line x1="24" y1="9" x2="24" y2="14" stroke="#22c55e" stroke-width="1"/>
-            <line x1="35.6" y1="31.3" x2="32" y2="28.8" stroke="#22c55e" stroke-width="1"/>
-            <line x1="12.4" y1="31.3" x2="16" y2="28.8" stroke="#22c55e" stroke-width="1"/>
-          </svg>
-        </div>
-        <h3 class="service-title">IoT &amp; Cloud Connectivity</h3>
-        <p class="service-desc">MQTT, HTTP, TCP/IP protocol stacks, OTA update systems, AWS/Azure integration, Docker containerisation, and DPDK for high-performance networking.</p>
-        <div class="service-tags">
-          <span class="stag">MQTT</span><span class="stag">AWS</span><span class="stag">Azure</span><span class="stag">OTA</span><span class="stag">Docker</span><span class="stag">DPDK</span><span class="stag">4G/LTE</span>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <span class="service-num">04</span>
-        <div class="service-icon">
-          <svg viewBox="0 0 48 48" fill="none">
-            <rect x="6" y="20" width="36" height="22" rx="2" stroke="#1e7aff" stroke-width="1.5"/>
-            <path d="M14 20V14a10 10 0 0 1 20 0v6" stroke="#1e7aff" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="24" cy="31" r="4" fill="rgba(30,122,255,.2)" stroke="#1e7aff" stroke-width="1.5"/>
-            <line x1="24" y1="35" x2="24" y2="38" stroke="#1e7aff" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <h3 class="service-title">Automotive &amp; BSP</h3>
-        <p class="service-desc">Android BSP, Linux kernel and driver development, camera bring-up, Camera HAL, video encoders, hypervisors, and AOSP for automotive-grade systems.</p>
-        <div class="service-tags">
-          <span class="stag">Android BSP</span><span class="stag">Camera HAL</span><span class="stag">AOSP</span><span class="stag">Hypervisor</span><span class="stag">ARM</span><span class="stag">DFMEA</span>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <span class="service-num">05</span>
-        <div class="service-icon">
-          <svg viewBox="0 0 48 48" fill="none">
-            <rect x="8" y="8" width="14" height="14" rx="2" stroke="#22c55e" stroke-width="1.5"/>
-            <rect x="26" y="8" width="14" height="14" rx="2" stroke="#22c55e" stroke-width="1.5"/>
-            <rect x="8" y="26" width="14" height="14" rx="2" stroke="#22c55e" stroke-width="1.5"/>
-            <rect x="26" y="26" width="14" height="14" rx="2" stroke="#1e7aff" stroke-width="1.5"/>
-            <line x1="22" y1="15" x2="26" y2="15" stroke="#22c55e" stroke-width="1"/>
-            <line x1="22" y1="33" x2="26" y2="33" stroke="#22c55e" stroke-width="1"/>
-            <line x1="15" y1="22" x2="15" y2="26" stroke="#22c55e" stroke-width="1"/>
-            <line x1="33" y1="22" x2="33" y2="26" stroke="#1e7aff" stroke-width="1"/>
-          </svg>
-        </div>
-        <h3 class="service-title">Product Design &amp; Prototyping</h3>
-        <p class="service-desc">End-to-end product development: functional prototyping, 3D CAD, CNC, injection moulding, PCB fabrication, industrial design, and packaging for production.</p>
-        <div class="service-tags">
-          <span class="stag">3D CAD</span><span class="stag">CNC</span><span class="stag">Injection Mold</span><span class="stag">PCB Assembly</span><span class="stag">Industrial Design</span>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <span class="service-num">06</span>
-        <div class="service-icon">
-          <svg viewBox="0 0 48 48" fill="none">
-            <path d="M8 36 L8 12 L20 20 L32 8 L40 16" stroke="#1e7aff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <circle cx="8" cy="36" r="3" fill="#22c55e"/>
-            <circle cx="20" cy="20" r="3" fill="#1e7aff"/>
-            <circle cx="32" cy="8" r="3" fill="#1e7aff"/>
-            <circle cx="40" cy="16" r="3" fill="#1e7aff"/>
-            <line x1="8" y1="39" x2="40" y2="39" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
-          </svg>
-        </div>
-        <h3 class="service-title">Industrial &amp; Medical Automation</h3>
-        <p class="service-desc">Modbus RTU/TCP, industrial protocols, HVAC control systems, medical device firmware, safety analysis, DFMEA, and IEC-compliant embedded solutions.</p>
-        <div class="service-tags">
-          <span class="stag">Modbus</span><span class="stag">HVAC</span><span class="stag">Medical</span><span class="stag">DFMEA</span><span class="stag">IEC 61000</span><span class="stag">BLE/Matter</span>
-        </div>
-      </div>
-
+<section class="block process" aria-labelledby="how">
+  <div class="wrap">
+    <h2 id="how">One team from first sketch to shipped product.</h2>
+    <p class="intro">You don't have to coordinate separate hardware, firmware and cloud vendors. Bring us in at any stage.</p>
+    <div class="steps">
+      <div class="step"><i></i><h3>Concept</h3><p>Schematics, power architecture, 3D CAD and functional prototypes turn your idea into something you can hold and test.</p></div>
+      <div class="step"><i></i><h3>Connect</h3><p>Firmware, Linux and BSP work, protocol stacks, cloud integration and OTA updates bring the hardware to life and put it online.</p></div>
+      <div class="step"><i></i><h3>Create</h3><p>EMI/EMC work, PCB fabrication and assembly, injection moulding and packaging get the product ready for production.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ─── Products ──────────────────────────────────────────────────── -->
-<section id="products">
-  <div class="section-wrap">
-    <div class="products-header reveal">
-      <div>
-        <div class="section-tag">Our Products</div>
-        <h2 class="section-h2">Industrial IoT<br>Gateways.</h2>
-      </div>
-      <p class="section-sub" style="margin-bottom:0">OpenWRT-based 4G LTE gateways built for mission-critical industrial and M2M applications, with Modbus, RS485, and cloud-ready connectivity.</p>
-    </div>
-    <div class="products-grid reveal">
+<section class="block" id="services">
+  <div class="wrap">
+    <div class="head"><h2>Full-stack embedded expertise.</h2><p>Six areas of work, available on their own or together as one complete product build.</p></div>
+    <ul class="svc">
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="3"></rect><path d="M9 13l4 3-4 3M16 20h6"></path></svg><h3>Embedded Linux &amp; Firmware</h3><p>Full Linux system programming, kernel drivers, BSP bring-up, device integration and Yocto/OpenWRT builds. Bare metal to RTOS to full OS stacks.</p><div class="tools">Yocto, OpenWRT, Linux Kernel, RTOS, BSP, FreeRTOS, Zephyr<br><a class="link" href="#contact" data-service="Embedded Linux &amp; Firmware">Ask about this</a></div></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="9" width="14" height="14" rx="2"></rect><path d="M13 9V4M19 9V4M13 28v-5M19 28v-5M9 13H4M9 19H4M28 13h-5M28 19h-5"></path></svg><h3>Hardware &amp; PCB Design</h3><p>High-speed board design, power architecture, EMI/EMC compliance, SMARC and OSM modules. From concept schematic to manufacturing-ready Gerbers.</p><div class="tools">High-Speed PCB, EMI/EMC, PMIC, SMARC, AC-DC SMPS, DFM/DFA<br><a class="link" href="#contact" data-service="Hardware &amp; PCB Design">Ask about this</a></div></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 21a5 5 0 0 1-.6-10A7.5 7.5 0 0 1 23 10.5 5.3 5.3 0 0 1 23 21"></path><path d="M16 28V16M12 20l4-4 4 4"></path></svg><h3>IoT &amp; Cloud Connectivity</h3><p>MQTT, HTTP and TCP/IP protocol stacks, OTA update systems, AWS/Azure integration, Docker containerisation and DPDK for high-performance networking.</p><div class="tools">MQTT, AWS, Azure, OTA, Docker, DPDK, 4G/LTE<br><a class="link" href="#contact" data-service="IoT &amp; Cloud Connectivity">Ask about this</a></div></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 20l2.5-7A3 3 0 0 1 10.4 11h11.2a3 3 0 0 1 2.9 2l2.5 7v5H5z"></path><path d="M5 20h22M9.5 25v2M22.5 25v2"></path><circle cx="10" cy="22.5" r=".6"></circle><circle cx="22" cy="22.5" r=".6"></circle></svg><h3>Automotive &amp; BSP</h3><p>Android BSP, Linux kernel and driver development, camera bring-up, Camera HAL, video encoders, hypervisors and AOSP for automotive-grade systems.</p><div class="tools">Android BSP, Camera HAL, AOSP, Hypervisor, ARM, DFMEA<br><a class="link" href="#contact" data-service="Automotive &amp; BSP">Ask about this</a></div></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l11 6v12l-11 6-11-6V10z"></path><path d="M5 10l11 6 11-6M16 16v12"></path></svg><h3>Product Design &amp; Prototyping</h3><p>End-to-end product development: functional prototyping, 3D CAD, CNC, injection moulding, PCB fabrication, industrial design and packaging for production.</p><div class="tools">3D CAD, CNC, Injection Mold, PCB Assembly, Industrial Design<br><a class="link" href="#contact" data-service="Product Design &amp; Prototyping">Ask about this</a></div></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 17h6l3-9 5 17 4-12 2 4h6"></path></svg><h3>Industrial &amp; Medical Automation</h3><p>Modbus RTU/TCP, industrial protocols, HVAC control systems, medical device firmware, safety analysis, DFMEA and IEC-compliant embedded solutions.</p><div class="tools">Modbus, HVAC, Medical, DFMEA, IEC 61000, BLE/Matter<br><a class="link" href="#contact" data-service="Industrial &amp; Medical Automation">Ask about this</a></div></li>
+    </ul>
+  </div>
+</section>
 
-      <!-- AG-702 -->
-      <div class="product-card">
-        <div class="product-visual">
-          <span class="product-badge badge-new">Flagship</span>
-          <!-- Gateway SVG illustration -->
-          <svg viewBox="0 0 180 180" fill="none">
-            <!-- enclosure -->
-            <rect x="20" y="40" width="140" height="100" rx="6" fill="#111928" stroke="#1e3a5f" stroke-width="1.5"/>
-            <rect x="20" y="40" width="140" height="18" rx="6" fill="#0d1525" stroke="#1e3a5f" stroke-width="1"/>
-            <!-- brand stripe -->
-            <rect x="20" y="86" width="140" height="20" fill="#1565e8" opacity=".15"/>
-            <rect x="20" y="86" width="4" height="20" fill="#1565e8"/>
-            <!-- antenna connectors top -->
-            <circle cx="55" cy="36" r="5" fill="#1a2438" stroke="#1e7aff" stroke-width="1.2"/>
-            <circle cx="75" cy="36" r="5" fill="#1a2438" stroke="#1e7aff" stroke-width="1.2"/>
-            <circle cx="95" cy="36" r="5" fill="#1a2438" stroke="#22c55e" stroke-width="1.2"/>
-            <rect x="53" y="22" width="4" height="14" rx="1" fill="#1e7aff" opacity=".6"/>
-            <rect x="73" y="22" width="4" height="14" rx="1" fill="#1e7aff" opacity=".6"/>
-            <rect x="93" y="22" width="4" height="14" rx="1" fill="#22c55e" opacity=".6"/>
-            <!-- labels GPS LTE WIFI -->
-            <text x="55" y="19" text-anchor="middle" font-family="monospace" font-size="5" fill="#6b7280">GPS</text>
-            <text x="75" y="19" text-anchor="middle" font-family="monospace" font-size="5" fill="#6b7280">LTE</text>
-            <text x="95" y="19" text-anchor="middle" font-family="monospace" font-size="5" fill="#6b7280">WIFI</text>
-            <!-- LED row -->
-            <circle cx="32" cy="96" r="3" fill="#22c55e"/>
-            <circle cx="41" cy="96" r="3" fill="#22c55e" opacity=".7"/>
-            <circle cx="50" cy="96" r="3" fill="#1e7aff"/>
-            <circle cx="59" cy="96" r="3" fill="#1e7aff" opacity=".5"/>
-            <circle cx="68" cy="96" r="3" fill="#22c55e" opacity=".8"/>
-            <!-- signal bars -->
-            <rect x="110" y="92" width="4" height="8" rx="1" fill="#1e7aff" opacity=".4"/>
-            <rect x="116" y="89" width="4" height="11" rx="1" fill="#1e7aff" opacity=".6"/>
-            <rect x="122" y="85" width="4" height="15" rx="1" fill="#1e7aff" opacity=".8"/>
-            <rect x="128" y="82" width="4" height="18" rx="1" fill="#1e7aff"/>
-            <!-- ethernet ports -->
-            <rect x="88" y="114" width="26" height="18" rx="2" fill="#0a1220" stroke="#1e3a5f" stroke-width="1"/>
-            <rect x="116" y="114" width="26" height="18" rx="2" fill="#0a1220" stroke="#1e3a5f" stroke-width="1"/>
-            <text x="101" y="125" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a5a78">LAN</text>
-            <text x="129" y="125" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a5a78">WAN</text>
-            <!-- screw terminal bottom -->
-            <rect x="28" y="132" width="55" height="12" rx="2" fill="#0a1220" stroke="#1e3a5f" stroke-width="1"/>
-            <line x1="35" y1="132" x2="35" y2="144" stroke="#1e3a5f" stroke-width=".8"/>
-            <line x1="42" y1="132" x2="42" y2="144" stroke="#1e3a5f" stroke-width=".8"/>
-            <line x1="49" y1="132" x2="49" y2="144" stroke="#1e3a5f" stroke-width=".8"/>
-            <line x1="56" y1="132" x2="56" y2="144" stroke="#1e3a5f" stroke-width=".8"/>
-            <line x1="63" y1="132" x2="63" y2="144" stroke="#1e3a5f" stroke-width=".8"/>
-            <line x1="70" y1="132" x2="70" y2="144" stroke="#1e3a5f" stroke-width=".8"/>
-            <!-- model text -->
-            <text x="90" y="97" font-family="monospace" font-size="7" fill="#4a5a78" font-weight="bold">AG-702</text>
-            <!-- DIN rail -->
-            <rect x="55" y="148" width="70" height="8" rx="2" fill="#0d1525" stroke="#252931" stroke-width="1"/>
+<section class="block products" id="products">
+  <div class="wrap">
+    <div class="head"><h2>Industrial IoT gateways.</h2><p>OpenWRT-based 4G LTE gateways built for mission-critical industrial and M2M applications, with Modbus, RS485 and cloud-ready connectivity.</p></div>
+    <div class="gw">
+      <article>
+        <figure>
+          <svg viewBox="0 0 420 300" role="img" aria-label="Illustration of the AG-702 gateway, a DIN rail enclosure with two antennas, terminal blocks, status lights and two Ethernet ports">
+            <rect x="96" y="6" width="12" height="52" rx="6" fill="var(--case)"></rect><rect x="312" y="6" width="12" height="52" rx="6" fill="var(--case)"></rect>
+            <rect x="34" y="94" width="352" height="16" fill="var(--soft)"></rect><rect x="34" y="214" width="352" height="16" fill="var(--soft)"></rect>
+            <rect x="60" y="48" width="300" height="236" rx="14" fill="var(--case)"></rect>
+            <rect x="80" y="66" width="260" height="38" rx="5" fill="#0E9AA7"></rect>
+            <g fill="#07303F"><circle cx="102" cy="85" r="7"></circle><circle cx="130" cy="85" r="7"></circle><circle cx="158" cy="85" r="7"></circle><circle cx="186" cy="85" r="7"></circle><circle cx="214" cy="85" r="7"></circle><circle cx="242" cy="85" r="7"></circle><circle cx="270" cy="85" r="7"></circle><circle cx="298" cy="85" r="7"></circle><circle cx="322" cy="85" r="7"></circle></g>
+            <text x="82" y="146" fill="#F4F8F8" style="font:700 26px 'Bricolage Grotesque',sans-serif">AG-702</text>
+            <g fill="#F2B134"><circle cx="274" cy="130" r="6"></circle><circle cx="296" cy="130" r="6"></circle><circle cx="318" cy="130" r="6"></circle></g><circle cx="340" cy="130" r="6" fill="#46CBD6"></circle>
+            <g fill="#061F31"><rect x="82" y="176" width="70" height="56" rx="5"></rect><rect x="166" y="176" width="70" height="56" rx="5"></rect><rect x="270" y="176" width="70" height="20" rx="4"></rect><rect x="270" y="206" width="70" height="20" rx="4"></rect></g>
+            <g fill="#46CBD6"><rect x="104" y="186" width="26" height="6" rx="1"></rect><rect x="188" y="186" width="26" height="6" rx="1"></rect></g>
+            <rect x="82" y="248" width="258" height="18" rx="4" fill="#0E9AA7"></rect>
           </svg>
-        </div>
-        <div class="product-body">
-          <div class="product-model">Model AG-702</div>
-          <h3 class="product-name">Industrial IoT Gateway</h3>
-          <p class="product-desc">Multipurpose OpenWRT LTE gateway with opto-isolated RS485 &amp; RS232, digital I/O, relay output, dual Ethernet PoE, WiFi, GNSS, and dual SIM. Built for demanding industrial environments.</p>
-          <div class="product-specs">
-            <div class="spec"><span class="spec-label">CPU</span><span class="spec-val">MIPS24KEc 580MHz</span></div>
-            <div class="spec"><span class="spec-label">RAM</span><span class="spec-val">256MB DDR2</span></div>
-            <div class="spec"><span class="spec-label">Storage</span><span class="spec-val">64MB + 512MB ext</span></div>
-            <div class="spec"><span class="spec-label">Power</span><span class="spec-val">8–48V DC / PoE</span></div>
-            <div class="spec"><span class="spec-label">Serial</span><span class="spec-val">RS485 + RS232</span></div>
-            <div class="spec"><span class="spec-label">I/O</span><span class="spec-val">2 inputs + 1 relay</span></div>
-          </div>
-          <div class="product-features">
-            <span class="feat">4G LTE</span>
-            <span class="feat">Dual SIM</span>
-            <span class="feat">WiFi 2.4GHz</span>
-            <span class="feat">GNSS</span>
-            <span class="feat">Modbus RTU/TCP</span>
-            <span class="feat">MQTT</span>
-            <span class="feat">OpenWRT</span>
-            <span class="feat">DIN Rail</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- AG-221 -->
-      <div class="product-card">
-        <div class="product-visual">
-          <span class="product-badge badge-global">Compact</span>
-          <svg viewBox="0 0 180 180" fill="none">
-            <!-- enclosure - slightly smaller/slimmer -->
-            <rect x="20" y="50" width="140" height="82" rx="6" fill="#111928" stroke="#1e3a5f" stroke-width="1.5"/>
-            <rect x="20" y="50" width="140" height="16" rx="6" fill="#0d1525" stroke="#1e3a5f" stroke-width="1"/>
-            <!-- brand stripe -->
-            <rect x="20" y="90" width="140" height="16" fill="#22c55e" opacity=".1"/>
-            <rect x="20" y="90" width="4" height="16" fill="#22c55e"/>
-            <!-- antenna connectors -->
-            <circle cx="55" cy="46" r="4.5" fill="#1a2438" stroke="#1e7aff" stroke-width="1.2"/>
-            <circle cx="73" cy="46" r="4.5" fill="#1a2438" stroke="#1e7aff" stroke-width="1.2"/>
-            <circle cx="91" cy="46" r="4.5" fill="#1a2438" stroke="#22c55e" stroke-width="1.2"/>
-            <rect x="53" y="33" width="4" height="13" rx="1" fill="#1e7aff" opacity=".6"/>
-            <rect x="71" y="33" width="4" height="13" rx="1" fill="#1e7aff" opacity=".6"/>
-            <rect x="89" y="33" width="4" height="13" rx="1" fill="#22c55e" opacity=".6"/>
-            <text x="55" y="30" text-anchor="middle" font-family="monospace" font-size="5" fill="#6b7280">GPS</text>
-            <text x="73" y="30" text-anchor="middle" font-family="monospace" font-size="5" fill="#6b7280">LTE</text>
-            <text x="91" y="30" text-anchor="middle" font-family="monospace" font-size="5" fill="#6b7280">WIFI</text>
-            <!-- LED row -->
-            <circle cx="32" cy="98" r="2.5" fill="#22c55e"/>
-            <circle cx="40" cy="98" r="2.5" fill="#22c55e" opacity=".6"/>
-            <circle cx="48" cy="98" r="2.5" fill="#1e7aff"/>
-            <circle cx="56" cy="98" r="2.5" fill="#1e7aff" opacity=".5"/>
-            <!-- signal bars -->
-            <rect x="112" y="93" width="4" height="7" rx="1" fill="#22c55e" opacity=".4"/>
-            <rect x="118" y="90" width="4" height="10" rx="1" fill="#22c55e" opacity=".6"/>
-            <rect x="124" y="87" width="4" height="13" rx="1" fill="#22c55e" opacity=".8"/>
-            <rect x="130" y="84" width="4" height="16" rx="1" fill="#22c55e"/>
-            <!-- ethernet ports -->
-            <rect x="88" y="112" width="24" height="16" rx="2" fill="#0a1220" stroke="#1e3a5f" stroke-width="1"/>
-            <rect x="114" y="112" width="24" height="16" rx="2" fill="#0a1220" stroke="#1e3a5f" stroke-width="1"/>
-            <text x="100" y="122" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a5a78">LAN</text>
-            <text x="126" y="122" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a5a78">WAN</text>
-            <!-- screw terminal -->
-            <rect x="28" y="128" width="50" height="10" rx="2" fill="#0a1220" stroke="#1e3a5f" stroke-width="1"/>
-            <line x1="35" y1="128" x2="35" y2="138" stroke="#1e3a5f" stroke-width=".8"/>
-            <line x1="42" y1="128" x2="42" y2="138" stroke="#1e3a5f" stroke-width=".8"/>
-            <line x1="49" y1="128" x2="49" y2="138" stroke="#1e3a5f" stroke-width=".8"/>
-            <line x1="56" y1="128" x2="56" y2="138" stroke="#1e3a5f" stroke-width=".8"/>
-            <line x1="63" y1="128" x2="63" y2="138" stroke="#1e3a5f" stroke-width=".8"/>
-            <!-- model text -->
-            <text x="90" y="99" font-family="monospace" font-size="7" fill="#4a5a78" font-weight="bold">AG-221</text>
-            <!-- DIN rail -->
-            <rect x="55" y="142" width="70" height="7" rx="2" fill="#0d1525" stroke="#252931" stroke-width="1"/>
+        </figure>
+        <span class="model">Model AG-702, flagship</span>
+        <h3>Industrial IoT Gateway</h3>
+        <p>Multipurpose OpenWRT LTE gateway with opto-isolated RS485 and RS232, digital I/O, relay output, dual Ethernet PoE, WiFi, GNSS and dual SIM. Built for demanding industrial environments.</p>
+        <a class="btn btn-line" href="#contact" data-service="Gateway Products (AG-702 / AG-221)" data-note="I'm interested in the AG-702 gateway.">Ask about the AG-702</a>
+      </article>
+      <article>
+        <figure>
+          <svg viewBox="0 0 420 300" role="img" aria-label="Illustration of the AG-221 gateway, a slim DIN rail enclosure with one antenna, a terminal block, status lights and two Ethernet ports">
+            <rect x="204" y="6" width="12" height="52" rx="6" fill="var(--case)"></rect>
+            <rect x="34" y="94" width="352" height="16" fill="var(--soft)"></rect><rect x="34" y="214" width="352" height="16" fill="var(--soft)"></rect>
+            <rect x="130" y="48" width="160" height="236" rx="14" fill="var(--case)"></rect>
+            <rect x="146" y="66" width="128" height="30" rx="5" fill="#0E9AA7"></rect>
+            <g fill="#07303F"><circle cx="164" cy="81" r="6"></circle><circle cx="188" cy="81" r="6"></circle><circle cx="212" cy="81" r="6"></circle><circle cx="236" cy="81" r="6"></circle><circle cx="258" cy="81" r="6"></circle></g>
+            <text x="146" y="134" fill="#F4F8F8" style="font:700 24px 'Bricolage Grotesque',sans-serif">AG-221</text>
+            <g fill="#F2B134"><circle cx="154" cy="154" r="5"></circle><circle cx="172" cy="154" r="5"></circle></g><circle cx="190" cy="154" r="5" fill="#46CBD6"></circle>
+            <g fill="#061F31"><rect x="146" y="172" width="58" height="48" rx="5"></rect><rect x="216" y="172" width="58" height="48" rx="5"></rect></g>
+            <g fill="#46CBD6"><rect x="163" y="181" width="24" height="5" rx="1"></rect><rect x="233" y="181" width="24" height="5" rx="1"></rect></g>
+            <rect x="146" y="236" width="128" height="30" rx="4" fill="#0E9AA7"></rect>
           </svg>
-        </div>
-        <div class="product-body">
-          <div class="product-model">Model AG-221</div>
-          <h3 class="product-name">Compact IoT Gateway</h3>
-          <p class="product-desc">Slim-profile OpenWRT LTE gateway with opto-isolated RS485, dual digital inputs, dual Ethernet PoE, WiFi, and GNSS. Ideal for space-constrained remote PLC monitoring and automation.</p>
-          <div class="product-specs">
-            <div class="spec"><span class="spec-label">CPU</span><span class="spec-val">MIPS24KEc 580MHz</span></div>
-            <div class="spec"><span class="spec-label">RAM</span><span class="spec-val">256MB DDR2</span></div>
-            <div class="spec"><span class="spec-label">Storage</span><span class="spec-val">64MB + 512MB ext</span></div>
-            <div class="spec"><span class="spec-label">Power</span><span class="spec-val">8–48V DC / PoE</span></div>
-            <div class="spec"><span class="spec-label">Serial</span><span class="spec-val">RS485</span></div>
-            <div class="spec"><span class="spec-label">I/O</span><span class="spec-val">2 digital inputs</span></div>
-          </div>
-          <div class="product-features">
-            <span class="feat">4G LTE</span>
-            <span class="feat">Dual SIM</span>
-            <span class="feat">WiFi 2.4GHz</span>
-            <span class="feat">GNSS</span>
-            <span class="feat">Modbus RTU/TCP</span>
-            <span class="feat">MQTT</span>
-            <span class="feat">OpenWRT</span>
-            <span class="feat">DIN Rail</span>
-          </div>
-        </div>
-      </div>
-
+        </figure>
+        <span class="model">Model AG-221, compact</span>
+        <h3>Compact IoT Gateway</h3>
+        <p>Slim-profile OpenWRT LTE gateway with opto-isolated RS485, dual digital inputs, dual Ethernet PoE, WiFi and GNSS. Ideal for space-constrained remote PLC monitoring and automation.</p>
+        <a class="btn btn-line" href="#contact" data-service="Gateway Products (AG-702 / AG-221)" data-note="I'm interested in the AG-221 gateway.">Ask about the AG-221</a>
+      </article>
+    </div>
+    <div class="tbl" tabindex="0" role="region" aria-label="Gateway specifications">
+      <table>
+        <caption>Compare the specs</caption>
+        <thead><tr><td></td><th scope="col">AG-702</th><th scope="col">AG-221</th></tr></thead>
+        <tbody>
+          <tr class="diff"><th scope="row">Serial</th><td>RS485 + RS232</td><td>RS485</td></tr>
+          <tr class="diff"><th scope="row">I/O</th><td>2 inputs + 1 relay</td><td>2 digital inputs</td></tr>
+          <tr><th scope="row">CPU</th><td>MIPS24KEc 580MHz</td><td>MIPS24KEc 580MHz</td></tr>
+          <tr><th scope="row">RAM</th><td>256MB DDR2</td><td>256MB DDR2</td></tr>
+          <tr><th scope="row">Storage</th><td>64MB + 512MB ext</td><td>64MB + 512MB ext</td></tr>
+          <tr><th scope="row">Power</th><td>8–48V DC / PoE</td><td>8–48V DC / PoE</td></tr>
+          <tr><th scope="row">Wireless</th><td>4G LTE, dual SIM, WiFi 2.4GHz, GNSS</td><td>4G LTE, dual SIM, WiFi 2.4GHz, GNSS</td></tr>
+          <tr><th scope="row">Software</th><td>OpenWRT, Modbus RTU/TCP, MQTT</td><td>OpenWRT, Modbus RTU/TCP, MQTT</td></tr>
+          <tr><th scope="row">Mounting</th><td>DIN rail</td><td>DIN rail</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
 
-<!-- ─── Team ──────────────────────────────────────────────────────── -->
-<section id="team">
-  <div class="section-wrap">
-    <div class="reveal">
-      <div class="section-tag">The Team</div>
-      <h2 class="section-h2">Eight specialists.<br>One mission.</h2>
-    </div>
-    <div class="team-grid reveal">
-
-      <div class="team-card">
-        <div class="team-avatar">K</div>
-        <div class="team-name">Kuldip</div>
-        <div class="team-role">Senior Embedded Linux &amp; Firmware Engineer</div>
-        <div class="team-skills">
-          <span class="tskill">Linux</span><span class="tskill">Yocto</span><span class="tskill">DPDK</span><span class="tskill">Qt/Qwt</span><span class="tskill">MQTT</span><span class="tskill">Docker</span><span class="tskill">C/C++</span><span class="tskill">OTA</span>
-        </div>
-      </div>
-
-      <div class="team-card">
-        <div class="team-avatar" style="color:var(--green)">K</div>
-        <div class="team-name">Kalpesh</div>
-        <div class="team-role">Team Lead — Embedded Hardware R&amp;D</div>
-        <div class="team-skills">
-          <span class="tskill">High-Speed PCB</span><span class="tskill">EMI/EMC</span><span class="tskill">PMIC</span><span class="tskill">SMARC</span><span class="tskill">OSM</span><span class="tskill">DFMEA</span><span class="tskill">IoT</span>
-        </div>
-      </div>
-
-      <div class="team-card">
-        <div class="team-avatar">S</div>
-        <div class="team-name">Smit</div>
-        <div class="team-role">Product Design &amp; Electronics Engineer</div>
-        <div class="team-skills">
-          <span class="tskill">Product Design</span><span class="tskill">3D CAD</span><span class="tskill">CNC</span><span class="tskill">PCB Fab</span><span class="tskill">IoT</span><span class="tskill">Prototyping</span>
-        </div>
-      </div>
-
-      <div class="team-card">
-        <div class="team-avatar" style="color:var(--green)">H</div>
-        <div class="team-name">Haresh</div>
-        <div class="team-role">Embedded Firmware Engineer</div>
-        <div class="team-skills">
-          <span class="tskill">FreeRTOS</span><span class="tskill">Zephyr</span><span class="tskill">BLE</span><span class="tskill">Matter</span><span class="tskill">Automotive</span><span class="tskill">AWS</span><span class="tskill">Yocto</span>
-        </div>
-      </div>
-
-      <div class="team-card">
-        <div class="team-avatar">K</div>
-        <div class="team-name">Keyur</div>
-        <div class="team-role">Embedded Linux &amp; IoT Engineer</div>
-        <div class="team-skills">
-          <span class="tskill">Qt/Qwt</span><span class="tskill">Linux</span><span class="tskill">Yocto</span><span class="tskill">DPDK</span><span class="tskill">OTA</span><span class="tskill">Docker</span><span class="tskill">C++</span>
-        </div>
-      </div>
-
-      <div class="team-card">
-        <div class="team-avatar" style="color:var(--green)">J</div>
-        <div class="team-name">Jaydeep B</div>
-        <div class="team-role">Embedded BSP &amp; Camera Systems Engineer</div>
-        <div class="team-skills">
-          <span class="tskill">BSP</span><span class="tskill">Android BSP</span><span class="tskill">Camera HAL</span><span class="tskill">Camera Driver</span><span class="tskill">Streaming</span>
-        </div>
-      </div>
-
-      <div class="team-card">
-        <div class="team-avatar">D</div>
-        <div class="team-name">Dixit</div>
-        <div class="team-role">Principal Software Engineer — Automotive</div>
-        <div class="team-skills">
-          <span class="tskill">Automotive</span><span class="tskill">Linux</span><span class="tskill">Android Kernel</span><span class="tskill">BSP</span><span class="tskill">Hypervisor</span><span class="tskill">Drivers</span>
-        </div>
-      </div>
-
-      <div class="team-card">
-        <div class="team-avatar" style="color:var(--green)">J</div>
-        <div class="team-name">Jaydeep</div>
-        <div class="team-role">Senior Embedded Systems Engineer</div>
-        <div class="team-skills">
-          <span class="tskill">C/C++</span><span class="tskill">Linux Kernel</span><span class="tskill">ARM</span><span class="tskill">AOSP</span><span class="tskill">BSP</span><span class="tskill">Drivers</span>
-        </div>
-      </div>
-
-    </div>
+<section class="block" id="team">
+  <div class="wrap">
+    <div class="head"><h2>Eight specialists. One mission.</h2><p>Hardware, firmware, Linux, automotive and product design in one team, laid out here like the pins of a DIP-8 chip.</p></div>
+    <ul class="pinout">
+      <li class="who left p1"><span class="pin"><b>1</b></span><h3>Kuldip</h3><p class="role">Senior Embedded Linux &amp; Firmware Engineer</p><p class="skills">Linux, Yocto, DPDK, Qt/Qwt, MQTT, Docker, C/C++, OTA</p></li>
+      <li class="who left p2"><span class="pin"><b>2</b></span><h3>Kalpesh</h3><p class="role">Team Lead, Embedded Hardware R&amp;D</p><p class="skills">High-Speed PCB, EMI/EMC, PMIC, SMARC, OSM, DFMEA, IoT</p></li>
+      <li class="who left p3"><span class="pin"><b>3</b></span><h3>Smit</h3><p class="role">Product Design &amp; Electronics Engineer</p><p class="skills">Product Design, 3D CAD, CNC, PCB Fab, IoT, Prototyping</p></li>
+      <li class="who left p4"><span class="pin"><b>4</b></span><h3>Haresh</h3><p class="role">Embedded Firmware Engineer</p><p class="skills">FreeRTOS, Zephyr, BLE, Matter, Automotive, AWS, Yocto</p></li>
+      <li class="dip" aria-hidden="true"><svg viewBox="0 0 240 240"><path fill="currentColor" fill-rule="evenodd" d="M34 84h96a10 10 0 0 1 10 10v96a10 10 0 0 1-10 10H34a10 10 0 0 1-10-10V94a10 10 0 0 1 10-10ZM48 102V182H67V155L77 145L97 182H120L90 131L115 102H92L67 131V102Z"/><g fill="currentColor"><rect x="9" y="92.0" width="17" height="9" rx="2"/><rect x="9" y="114.0" width="17" height="9" rx="2"/><rect x="9" y="136.0" width="17" height="9" rx="2"/><rect x="9" y="158.0" width="17" height="9" rx="2"/><rect x="9" y="180.0" width="17" height="9" rx="2"/><rect x="32.0" y="198" width="9" height="17" rx="2"/><rect x="54.0" y="198" width="9" height="17" rx="2"/><rect x="76.0" y="198" width="9" height="17" rx="2"/><rect x="98.0" y="198" width="9" height="17" rx="2"/><rect x="120.0" y="198" width="9" height="17" rx="2"/><rect x="32.0" y="69" width="9" height="17" rx="2"/><rect x="54.0" y="69" width="9" height="17" rx="2"/><rect x="76.0" y="69" width="9" height="17" rx="2"/><rect x="98.0" y="69" width="9" height="17" rx="2"/><rect x="138" y="114.0" width="17" height="9" rx="2"/><rect x="138" y="136.0" width="17" height="9" rx="2"/><rect x="138" y="158.0" width="17" height="9" rx="2"/><rect x="138" y="180.0" width="17" height="9" rx="2"/></g><path d="M134 90L190 34" stroke="#0E9AA7" stroke-width="7"/><circle cx="134" cy="90" r="9" fill="#0E9AA7"/><path d="M149 75V58M149 75H166" stroke="#0E9AA7" stroke-width="5.5" fill="none"/><circle cx="149" cy="58" r="5" fill="#0E9AA7"/><circle cx="166" cy="75" r="5" fill="#0E9AA7"/><g transform="translate(190 40) rotate(-45) scale(0.92)"><path d="M-46 0C-26 -5 -20 -31 3 -31C21 -31 34 -17 34 0C34 17 21 31 3 31C-20 31 -26 5 -46 0Z" fill="#0E9AA7"/><circle cx="3" r="21" fill="#F2B134"/><circle cx="3" r="12" fill="var(--eye)"/></g></svg><span>Kembedded Systems</span></li>
+      <li class="who right p4"><span class="pin"><b>5</b></span><h3>Keyur</h3><p class="role">Embedded Linux &amp; IoT Engineer</p><p class="skills">Qt/Qwt, Linux, Yocto, DPDK, OTA, Docker, C++</p></li>
+      <li class="who right p3"><span class="pin"><b>6</b></span><h3>Jaydeep B</h3><p class="role">Embedded BSP &amp; Camera Systems Engineer</p><p class="skills">BSP, Android BSP, Camera HAL, Camera Driver, Streaming</p></li>
+      <li class="who right p2"><span class="pin"><b>7</b></span><h3>Dixit</h3><p class="role">Principal Software Engineer, Automotive</p><p class="skills">Automotive, Linux, Android Kernel, BSP, Hypervisor, Drivers</p></li>
+      <li class="who right p1"><span class="pin"><b>8</b></span><h3>Jaydeep</h3><p class="role">Senior Embedded Systems Engineer</p><p class="skills">C/C++, Linux Kernel, ARM, AOSP, BSP, Drivers</p></li>
+    </ul>
   </div>
 </section>
 
-<!-- ─── Contact ───────────────────────────────────────────────────── -->
-<section id="contact">
-  <div class="section-wrap">
-    <div class="reveal">
-      <div class="section-tag">Contact</div>
-      <h2 class="section-h2">Let's build something<br>remarkable.</h2>
-      <p class="section-sub" style="margin-top:12px">Have a project in mind? We'd love to hear about it. Reach out and one of our engineers will get back to you.</p>
-    </div>
-    <div class="contact-inner">
-      <div class="contact-info reveal">
-        <div class="contact-item">
-          <div class="contact-item-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-            </svg>
-          </div>
-          <div>
-            <div class="contact-item-label">Email</div>
-            <div class="contact-item-val"><a href="mailto:kembedded.business@gmail.com">kembedded.business@gmail.com</a></div>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-item-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-            </svg>
-          </div>
-          <div>
-            <div class="contact-item-label">Mobile</div>
-            <div class="contact-item-val"><a href="tel:+918980009084">+91 89800 09084</a></div>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-item-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/>
-            </svg>
-          </div>
-          <div>
-            <div class="contact-item-label">Location</div>
-            <div class="contact-item-val">Ahmedabad, Gujarat, India</div>
-          </div>
-        </div>
-        <!-- Domains -->
-        <div style="padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:6px;">
-          <div style="font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px">Domains We Serve</div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px">
-            <span class="stag" style="font-size:11px">Industrial Automation</span>
-            <span class="stag" style="font-size:11px">Medical Devices</span>
-            <span class="stag" style="font-size:11px">Automotive</span>
-            <span class="stag" style="font-size:11px">HVAC</span>
-            <span class="stag" style="font-size:11px">IoT / IIoT</span>
-            <span class="stag" style="font-size:11px">Home Automation</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="contact-form reveal">
-        <div class="form-row">
-          <div class="form-field">
-            <label>Name</label>
-            <input type="text" placeholder="Your name">
-          </div>
-          <div class="form-field">
-            <label>Email</label>
-            <input type="email" placeholder="your@email.com">
-          </div>
-        </div>
-        <div class="form-field">
-          <label>Company</label>
-          <input type="text" placeholder="Company name (optional)">
-        </div>
-        <div class="form-field">
-          <label>Service Needed</label>
-          <select>
-            <option value="">Select a service...</option>
-            <option>Embedded Linux & Firmware</option>
-            <option>Hardware & PCB Design</option>
-            <option>IoT & Cloud Connectivity</option>
-            <option>Automotive & BSP</option>
-            <option>Product Design & Prototyping</option>
-            <option>Industrial & Medical Automation</option>
-            <option>Gateway Products (AG-702 / AG-221)</option>
-            <option>Other / Not Sure</option>
-          </select>
-        </div>
-        <div class="form-field">
-          <label>Project Details</label>
-          <textarea placeholder="Tell us about your project, requirements, and timeline..."></textarea>
-        </div>
-        <button class="form-submit" onclick="handleSubmit(this)">
-          Send Message →
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── Footer ───────────────────────────────────────────────────── -->
-<footer>
-  <div class="footer-left">
+<section class="block contact" id="contact">
+  <div class="wrap">
     <div>
-      <div class="footer-logo-text"><span>K</span>embedded Systems</div>
-      <div class="footer-tagline">Concept. Connect. Create.</div>
+      <span class="kem" lang="gu">કેમ છો?</span>
+      <h2>Let's build something remarkable.</h2>
+      <p class="say">Have a project in mind? Tell us about it and one of our engineers will get back to you.</p>
+      <dl class="reach">
+        <div><dt>Email</dt><dd><a href="mailto:kembedded.business@gmail.com">kembedded.business@gmail.com</a><button class="copy-btn" type="button" data-copy="kembedded.business@gmail.com">Copy email</button></dd></div>
+        <div><dt>Mobile</dt><dd><a href="tel:+918980009084">+91 89800 09084</a><button class="copy-btn" type="button" data-copy="+91 89800 09084">Copy number</button></dd></div>
+        <div><dt>Location</dt><dd>Ahmedabad, Gujarat, India</dd></div>
+      </dl>
     </div>
+    <form id="f" novalidate>
+      <div class="two">
+        <div><label for="n">Name</label><input id="n" name="name" autocomplete="name" required></div>
+        <div><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div><label for="c">Company <small>(optional)</small></label><input id="c" name="company" autocomplete="organization"></div>
+      <div><label for="s">Service needed</label>
+        <select id="s" name="service">
+          <option value="">Choose a service</option>
+          <option>Embedded Linux &amp; Firmware</option><option>Hardware &amp; PCB Design</option><option>IoT &amp; Cloud Connectivity</option><option>Automotive &amp; BSP</option><option>Product Design &amp; Prototyping</option><option>Industrial &amp; Medical Automation</option><option>Gateway Products (AG-702 / AG-221)</option><option>Other / Not sure</option>
+        </select></div>
+      <div><label for="d">Project details</label><textarea id="d" name="details" placeholder="Your project, requirements and timeline" required></textarea></div>
+      <button class="btn btn-main" type="submit">Create email to Kembedded</button>
+      <p class="status" id="st" role="status" hidden></p>
+      <p class="note">This opens your email app with the message filled in, ready for you to send.</p>
+    </form>
   </div>
-  <div class="footer-right">
-    <div>© 2025 Kembedded Systems. All rights reserved.</div>
-    <div style="margin-top:4px">kembedded.business@gmail.com &nbsp;|&nbsp; +91 89800 09084</div>
-  </div>
-</footer>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <a class="brand" href="#hero" aria-label="Kembedded home"><svg viewBox="0 0 240 240" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M34 84h96a10 10 0 0 1 10 10v96a10 10 0 0 1-10 10H34a10 10 0 0 1-10-10V94a10 10 0 0 1 10-10ZM48 102V182H67V155L77 145L97 182H120L90 131L115 102H92L67 131V102Z"/><g fill="currentColor"><rect x="9" y="92.0" width="17" height="9" rx="2"/><rect x="9" y="114.0" width="17" height="9" rx="2"/><rect x="9" y="136.0" width="17" height="9" rx="2"/><rect x="9" y="158.0" width="17" height="9" rx="2"/><rect x="9" y="180.0" width="17" height="9" rx="2"/><rect x="32.0" y="198" width="9" height="17" rx="2"/><rect x="54.0" y="198" width="9" height="17" rx="2"/><rect x="76.0" y="198" width="9" height="17" rx="2"/><rect x="98.0" y="198" width="9" height="17" rx="2"/><rect x="120.0" y="198" width="9" height="17" rx="2"/><rect x="32.0" y="69" width="9" height="17" rx="2"/><rect x="54.0" y="69" width="9" height="17" rx="2"/><rect x="76.0" y="69" width="9" height="17" rx="2"/><rect x="98.0" y="69" width="9" height="17" rx="2"/><rect x="138" y="114.0" width="17" height="9" rx="2"/><rect x="138" y="136.0" width="17" height="9" rx="2"/><rect x="138" y="158.0" width="17" height="9" rx="2"/><rect x="138" y="180.0" width="17" height="9" rx="2"/></g><path d="M134 90L190 34" stroke="#0E9AA7" stroke-width="7"/><circle cx="134" cy="90" r="9" fill="#0E9AA7"/><path d="M149 75V58M149 75H166" stroke="#0E9AA7" stroke-width="5.5" fill="none"/><circle cx="149" cy="58" r="5" fill="#0E9AA7"/><circle cx="166" cy="75" r="5" fill="#0E9AA7"/><g transform="translate(190 40) rotate(-45) scale(0.92)"><path d="M-46 0C-26 -5 -20 -31 3 -31C21 -31 34 -17 34 0C34 17 21 31 3 31C-20 31 -26 5 -46 0Z" fill="#0E9AA7"/><circle cx="3" r="21" fill="#F2B134"/><circle cx="3" r="12" fill="var(--eye)"/></g></svg><span>Kembedded Systems</span></a>
+  <span>Concept. Connect. Create.</span>
+  <span>© 2026 Kembedded Systems. All rights reserved.</span>
+</div></footer>
 
 <script>
-/* ─── Cursor ─────────────────────────────────────────────────────── */
-const cursor = document.getElementById('cursor');
-const ring   = document.getElementById('cursorRing');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{
-  mx=e.clientX; my=e.clientY;
-  cursor.style.left=mx+'px'; cursor.style.top=my+'px';
-});
-(function animateRing(){
-  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
-  ring.style.left=rx+'px'; ring.style.top=ry+'px';
-  requestAnimationFrame(animateRing);
-})();
-document.querySelectorAll('a,button,.product-card,.service-card,.team-card').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{
-    cursor.style.transform='translate(-50%,-50%) scale(2.5)';
-    ring.style.width='60px'; ring.style.height='60px'; ring.style.opacity='.5';
+(function(){
+  var root=document.documentElement,$=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  try{var saved=localStorage.getItem('kem-theme');if(saved)root.setAttribute('data-theme',saved)}catch(e){}
+  $('#theme').addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark';root.setAttribute('data-theme',next);
+    try{localStorage.setItem('kem-theme',next)}catch(e){}
   });
-  el.addEventListener('mouseleave',()=>{
-    cursor.style.transform='translate(-50%,-50%) scale(1)';
-    ring.style.width='36px'; ring.style.height='36px'; ring.style.opacity='1';
-  });
-});
-
-/* ─── Scroll effects ─────────────────────────────────────────────── */
-const nav = document.getElementById('nav');
-window.addEventListener('scroll',()=>{
-  nav.classList.toggle('scrolled', window.scrollY > 60);
-});
-
-/* ─── Reveal on scroll ───────────────────────────────────────────── */
-const observer = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){ e.target.classList.add('visible'); }
-  });
-},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-
-/* ─── Form submit ────────────────────────────────────────────────── */
-function handleSubmit(btn){
-  const orig = btn.textContent;
-  btn.textContent = 'Opening email client...';
-  btn.disabled = true;
-  const name = document.querySelector('input[placeholder="Your name"]').value||'';
-  const email = document.querySelector('input[type="email"]').value||'';
-  const company = document.querySelector('input[placeholder="Company name (optional)"]').value||'';
-  const service = document.querySelector('select').value||'';
-  const msg = document.querySelector('textarea').value||'';
-  const body = encodeURIComponent(
-    'Name: '+name+'\nEmail: '+email+'\nCompany: '+company+
-    '\nService: '+service+'\n\nMessage:\n'+msg
-  );
-  window.location.href='mailto:kembedded.business@gmail.com?subject=Project+Enquiry&body='+body;
-  setTimeout(()=>{ btn.textContent=orig; btn.disabled=false; },2000);
-}
-
-/* ─── Mobile nav ─────────────────────────────────────────────────── */
-let menuOpen=false;
-function toggleMenu(){
-  menuOpen=!menuOpen;
-  const links=document.querySelector('.nav-links');
-  const cta=document.querySelector('.nav-cta');
-  if(menuOpen){
-    links.style.cssText='display:flex;flex-direction:column;position:fixed;top:60px;left:0;right:0;background:rgba(4,8,15,.98);padding:24px;gap:20px;border-bottom:1px solid rgba(255,255,255,.07)';
-    if(cta) cta.style.cssText='display:block;margin:0 24px 24px;text-align:center';
-  } else {
-    links.style.cssText='';
-    if(cta) cta.style.cssText='';
+  var b=$('#burger'),m=$('#menu');
+  function setMenu(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Close menu':'Open menu')}
+  b.addEventListener('click',function(){setMenu(!m.classList.contains('open'))});
+  $$('#menu a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  var top=$('#top');function onS(){top.classList.toggle('stuck',scrollY>8)}addEventListener('scroll',onS,{passive:true});onS();
+  var nodes=$$('.node');
+  function pick(n){nodes.forEach(function(x){var on=x===n;x.setAttribute('aria-pressed',String(on));$('#r'+x.dataset.i).classList.toggle('on',on)});$('#rt').textContent=n.textContent;$('#rd').textContent=n.dataset.t}
+  nodes.forEach(function(n){n.addEventListener('click',function(){pick(n)});n.addEventListener('mouseenter',function(){pick(n)})});
+  pick(nodes[0]);
+  var sel=$('#s'),det=$('#d');
+  $$('[data-service]').forEach(function(a){a.addEventListener('click',function(){
+    sel.value=a.dataset.service;
+    if(a.dataset.note&&!det.value)det.value=a.dataset.note+' ';
+  })});
+  function copy(t,done){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)})}else{done(false)}
   }
-}
-document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{
-  if(menuOpen){menuOpen=false;document.querySelector('.nav-links').style.cssText='';const c=document.querySelector('.nav-cta');if(c)c.style.cssText='';}
-}));
+  $$('.copy-btn').forEach(function(c){var l=c.textContent;c.addEventListener('click',function(){copy(c.dataset.copy,function(ok){c.textContent=ok?'Copied':'Select it to copy';setTimeout(function(){c.textContent=l},1800)})})});
+  var f=$('#f'),st=$('#st');
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var bad=['n','e','d'].map(function(i){return $('#'+i)}).filter(function(x){return !x.checkValidity()});
+    ['n','e','d'].forEach(function(i){$('#'+i).removeAttribute('aria-invalid')});
+    if(bad.length){
+      bad.forEach(function(x){x.setAttribute('aria-invalid','true')});
+      st.hidden=false;st.textContent='Add your name, a valid email and your project details, then try again.';bad[0].focus();return;
+    }
+    var text='Name: '+f.name.value+'\nEmail: '+f.email.value+'\nCompany: '+(f.company.value||'-')+'\nService: '+(sel.value||'-')+'\n\n'+det.value;
+    var url='mailto:kembedded.business@gmail.com?subject='+encodeURIComponent('Project enquiry from '+f.name.value)+'&body='+encodeURIComponent(text);
+    st.hidden=false;st.textContent='Your email app should open with this message. If it doesn’t, ';
+    var c=document.createElement('button');c.type='button';c.textContent='copy the message';
+    c.addEventListener('click',function(){copy(text,function(ok){c.textContent=ok?'copied':'copy failed, please select your text above'})});
+    st.appendChild(c);st.appendChild(document.createTextNode(' and send it to kembedded.business@gmail.com.'));
+    location.href=url;
+  });
+})();
 </script>
+
 </body>
 </html>
